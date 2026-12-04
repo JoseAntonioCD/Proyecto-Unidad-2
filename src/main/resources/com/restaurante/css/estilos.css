@@ -1,0 +1,163 @@
+/* ESTILO GENERAL */
+
+.root {
+    -fx-background-color: #F8F5EF;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: #292929;
+}
+
+
+/* TITULOS */
+
+.titulo {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A63D32;
+}
+
+.subtitulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #556B47;
+}
+
+
+/* PANELES Y TARJETAS */
+
+.tarjeta {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #DDD5C8;
+    -fx-border-radius: 12px;
+    -fx-padding: 20px;
+}
+
+.cabecera {
+    -fx-background-color: #A63D32;
+    -fx-padding: 18px;
+}
+
+.cabecera .label {
+    -fx-text-fill: white;
+}
+
+
+/* BOTONES */
+
+.button {
+    -fx-background-color: #A63D32;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #873128;
+}
+
+.button.secundario {
+    -fx-background-color: #556B47;
+}
+
+.button.secundario:hover {
+    -fx-background-color: #435638;
+}
+
+.button.peligro {
+    -fx-background-color: #C0392B;
+}
+
+.button.peligro:hover {
+    -fx-background-color: #992D22;
+}
+
+
+/* CAMPOS DE TEXTO */
+
+.text-field, .password-field, .combo-box, .text-area {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #DDD5C8;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px;
+}
+
+.text-field:focused, .password-field:focused,
+.combo-box:focused, .text-area:focused {
+    -fx-border-color: #A63D32;
+}
+
+
+/* TABLAS */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #DDD5C8;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #556B47;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8F5EF;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #A63D32;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+
+/* PESTAÑAS */
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #DDD5C8;
+}
+
+.tab {
+    -fx-background-color: white;
+    -fx-padding: 8px 18px;
+}
+
+.tab:selected {
+    -fx-background-color: #A63D32;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+
+/* MENSAJES */
+
+.error {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+}
+
+.exito {
+    -fx-text-fill: #556B47;
+    -fx-font-weight: bold;
+}

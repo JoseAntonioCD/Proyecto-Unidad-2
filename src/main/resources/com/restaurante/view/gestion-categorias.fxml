@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurante.controller.GestionCategoriasController"
+      stylesheets="@../css/estilos.css"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="500">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Gestión de categorías" styleClass="titulo"/>
+
+    <TableView fx:id="tablaCategorias" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="100"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="500"/>
+        </columns>
+    </TableView>
+
+    <VBox styleClass="tarjeta" spacing="15">
+
+        <Label text="Nombre de la categoría" styleClass="subtitulo"/>
+
+        <TextField fx:id="txtNombre"
+                   promptText="Introduce el nombre de la categoría"/>
+
+        <HBox spacing="10">
+
+            <Button text="Crear"
+                    onAction="#crearCategoria"/>
+
+            <Button text="Modificar"
+                    styleClass="secundario"
+                    onAction="#modificarCategoria"/>
+
+            <Button text="Eliminar"
+                    styleClass="peligro"
+                    onAction="#eliminarCategoria"/>
+
+            <Button text="Limpiar"
+                    onAction="#limpiarCampos"/>
+
+        </HBox>
+
+        <Label fx:id="lblMensaje" wrapText="true"/>
+
+    </VBox>
+
+</VBox>

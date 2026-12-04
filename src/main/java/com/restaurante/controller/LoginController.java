@@ -1,4 +1,137 @@
 package com.restaurante.controller;
 
+import com.restaurante.model.DAO.UsuarioDAO;
+import com.restaurante.model.entity.Usuario;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+import org.mindrot.jbcrypt.BCrypt;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.sql.SQLException;
+
 public class LoginController {
+
+    @FXML
+    private VBox panelBienvenida;
+
+    @FXML
+    private VBox formularioLogin;
+
+    @FXML
+    private TextField txtUsuario;
+
+    @FXML
+    private PasswordField txtPassword;
+
+    @FXML
+    private Label lblMensaje;
+
+    private UsuarioDAO usuarioDAO = new UsuarioDAO();
+
+
+    @FXML
+    private void continuarCliente() {
+        abrirVista("carta-cliente.fxml");
+    }
+
+
+    @FXML
+    private void mostrarLogin() {
+        panelBienvenida.setVisible(false);
+        panelBienvenida.setManaged(false);
+
+        formularioLogin.setVisible(true);
+        formularioLogin.setManaged(true);
+    }
+
+
+    @FXML
+    private void volverInicio() {
+        formularioLogin.setVisible(false);
+        formularioLogin.setManaged(false);
+
+        panelBienvenida.setVisible(true);
+        panelBienvenida.setManaged(true);
+
+        txtUsuario.clear();
+        txtPassword.clear();
+        lblMensaje.setText("");
+    }
+
+
+    @FXML
+    private void iniciarSesion() {
+
+        String nombreUsuario = txtUsuario.getText().trim();
+        String password = txtPassword.getText();
+
+        if (nombreUsuario.isEmpty() || password.isEmpty()) {
+            lblMensaje.setText("Completa todos los campos");
+            return;
+        }
+
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            lblMensaje.setText("Contraseña incorrecta");
+            return;
+        }
+
+        try {
+            Usuario usuario = usuarioDAO.getByNombreUsuario(nombreUsuario);
+
+            if (usuario == null ||
+                    !BCrypt.checkpw(password, usuario.getPassword())) {
+                lblMensaje.setText("Usuario o contraseña incorrectos");
+                return;
+            }
+
+            if (usuario.getRol().equals("ADMINISTRADOR")) {
+                abrirVista("panel-administrador.fxml");
+
+            } else if (usuario.getRol().equals("CAMARERO")) {
+                abrirVista("comandas.fxml");
+
+            } else {
+                lblMensaje.setText("Usuario sin permisos");
+            }
+
+        } catch (SQLException e) {
+            lblMensaje.setText("Error de conexión con la base de datos");
+            e.printStackTrace();
+
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText("Error al comprobar la contraseña");
+        }
+    }
+
+
+    private void abrirVista(String nombreVista) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/restaurante/view/" + nombreVista)
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = (Stage) panelBienvenida.getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setContentText("Error al abrir la pantalla");
+            alerta.showAndWait();
+
+            e.printStackTrace();
+        }
+    }
 }

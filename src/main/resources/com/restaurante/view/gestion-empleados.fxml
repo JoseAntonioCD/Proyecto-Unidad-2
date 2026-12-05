@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurante.controller.GestionEmpleadosController"
+      stylesheets="@../css/estilos.css"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="500">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Gestión de empleados" styleClass="titulo"/>
+
+    <!-- TABLA DE EMPLEADOS -->
+
+    <TableView fx:id="tablaEmpleados" VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="100"/>
+            <TableColumn fx:id="colNombreUsuario" text="Nombre de usuario" prefWidth="400"/>
+            <TableColumn fx:id="colRol" text="Rol" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <!-- FORMULARIO -->
+
+    <VBox styleClass="tarjeta" spacing="15">
+
+        <HBox spacing="15">
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <Label text="Nombre de usuario"
+                       styleClass="subtitulo"/>
+
+                <TextField fx:id="txtNombreUsuario"
+                           promptText="Nombre del camarero"/>
+
+            </VBox>
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <Label text="Contraseña"
+                       styleClass="subtitulo"/>
+
+                <PasswordField fx:id="txtPassword"
+                               promptText="Introduce una contraseña"/>
+
+            </VBox>
+
+        </HBox>
+
+        <Label text="Al modificar un empleado, deja la contraseña vacía para conservar la actual."
+               wrapText="true"/>
+
+        <!-- BOTONES -->
+
+        <HBox spacing="10">
+
+            <Button text="Crear"
+                    onAction="#crearEmpleado"/>
+
+            <Button text="Modificar"
+                    styleClass="secundario"
+                    onAction="#modificarEmpleado"/>
+
+            <Button text="Eliminar"
+                    styleClass="peligro"
+                    onAction="#eliminarEmpleado"/>
+
+            <Button text="Limpiar"
+                    onAction="#limpiarCampos"/>
+
+        </HBox>
+
+        <Label fx:id="lblMensaje" wrapText="true"/>
+
+    </VBox>
+
+</VBox>

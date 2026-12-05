@@ -1,10 +1,10 @@
 package com.restaurante.model.entity;
+
 import java.math.BigDecimal;
 
 public class DetallePedido {
 
-    private int id;
-    private int pedidoId;
+    private Pedido pedido;
     private Producto producto;
     private int cantidad;
     private BigDecimal precioUnitario;
@@ -12,31 +12,27 @@ public class DetallePedido {
     public DetallePedido() {
     }
 
-    public DetallePedido(int id, int pedidoId,
-                         Producto producto, int cantidad,
-                         BigDecimal precioUnitario) {
-
-        this.id = id;
-        this.pedidoId = pedidoId;
+    public DetallePedido(Pedido pedido, Producto producto,
+                         int cantidad, BigDecimal precioUnitario) {
+        this.pedido = pedido;
         this.producto = producto;
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
     }
 
-    public int getId() {
-        return id;
+    public DetallePedido(Producto producto, int cantidad,
+                         BigDecimal precioUnitario) {
+        this.producto = producto;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public Pedido getPedido() {
+        return pedido;
     }
 
-    public int getPedidoId() {
-        return pedidoId;
-    }
-
-    public void setPedidoId(int pedidoId) {
-        this.pedidoId = pedidoId;
+    public void setPedido(Pedido pedido) {
+        this.pedido = pedido;
     }
 
     public Producto getProducto() {
@@ -64,8 +60,16 @@ public class DetallePedido {
     }
 
     public BigDecimal getSubtotal() {
-        return precioUnitario.multiply(
-                BigDecimal.valueOf(cantidad)
-        );
+        return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
+    }
+
+    @Override
+    public String toString() {
+        return "DetallePedido{" +
+                "pedido=" + pedido +
+                ", producto=" + producto +
+                ", cantidad=" + cantidad +
+                ", precioUnitario=" + precioUnitario +
+                '}';
     }
 }

@@ -6,7 +6,7 @@ import java.util.List;
 public class Pedido {
 
     private int id;
-    private String cliente;
+    private Usuario cliente;
     private LocalDateTime fecha;
     private String estado;
 
@@ -16,7 +16,7 @@ public class Pedido {
         this.detalles = new ArrayList<>();
     }
 
-    public Pedido(int id, String cliente,
+    public Pedido(int id, Usuario cliente,
                   LocalDateTime fecha, String estado) {
 
         this.id = id;
@@ -34,11 +34,11 @@ public class Pedido {
         this.id = id;
     }
 
-    public String getCliente() {
+    public Usuario getCliente() {
         return cliente;
     }
 
-    public void setCliente(String cliente) {
+    public void setCliente(Usuario cliente) {
         this.cliente = cliente;
     }
 

@@ -23,6 +23,24 @@ public class ProductoDAO {
     private static final String SQL_UPDATE = "UPDATE producto SET nombre = ?, precio = ?, idCategoria = ? " +
                                                 "WHERE idProducto = ?";
     private static final String SQL_DELETE = "DELETE FROM producto WHERE idProducto = ?";
+    private static final String SQL_GET_TOTAL_PRODUCTOS = "SELECT COUNT(*) AS total FROM producto";
+    private static final String SQL_GET_PRODUCTOS_MAS_VENDIDOS = "SELECT p.*, SUM(d.cantidad) AS totalVendido " +
+                                                                    "FROM producto p " +
+                                                                    "INNER JOIN detalle_pedido d ON p.idProducto = d.idProducto " +
+                                                                    "INNER JOIN pedido pe ON d.idPedido = pe.idPedido  " +
+                                                                    "WHERE pe.estado = 'SERVIDO' " +
+                                                                    "GROUP BY p.idProducto, p.nombre, p.precio, p.idCategoria " +
+                                                                    "ORDER BY totalVendido DESC ";
+    private static final String SQL_GET_UNIDADES_VENDIDAS = "SELECT SUM(d.cantidad) AS total " +
+                                                                "FROM detalle_pedido d " +
+                                                                "INNER JOIN pedido pe ON d.idPedido = pe.idPedido " +
+                                                                "WHERE d.idProducto = ? AND pe.estado = 'SERVIDO'";
+
+    private static final String SQL_GET_PRODUCTOS_NUNCA_PEDIDOS = "SELECT p.* FROM producto p " +
+                                                                    "LEFT JOIN detalle_pedido d ON p.idProducto = d.idProducto " +
+                                                                    "WHERE d.idProducto IS NULL";
+
+
 
     public List<Producto> getAll() throws SQLException {
         List<Producto> resultado = new ArrayList<>();
@@ -157,6 +175,99 @@ public class ProductoDAO {
             }
         }
         return true;
+    }
+
+    public int getTotalProductos() throws SQLException {
+        int resultado = 0;
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_TOTAL_PRODUCTOS)) {
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                resultado = rs.getInt("total");
+            }
+        }
+
+        return resultado;
+    }
+
+    public List<Producto> getProductosMasVendidos() throws SQLException {
+        List<Producto> resultado = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+        CategoriaDAO categoriaDAO = new CategoriaDAO();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_PRODUCTOS_MAS_VENDIDOS)) {
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Producto producto = new Producto(
+                        rs.getInt("idProducto"),
+                        rs.getString("nombre"),
+                        rs.getDouble("precio"),
+                        categoriaDAO.getById(rs.getInt("idCategoria"))
+                );
+
+                resultado.add(producto);
+            }
+        }
+
+        return resultado;
+    }
+
+    public int getUnidadesVendidas(int idProducto) throws SQLException {
+        int resultado = 0;
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_UNIDADES_VENDIDAS)) {
+            ps.setInt(1, idProducto);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                resultado = rs.getInt("total");
+            }
+        }
+
+        return resultado;
+    }
+
+    public List<Producto> getProductosNuncaPedidos() throws SQLException {
+        List<Producto> resultado = new ArrayList<>();
+        Connection conn = MySQLConnection.getConnection();
+        CategoriaDAO categoriaDAO = new CategoriaDAO();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_PRODUCTOS_NUNCA_PEDIDOS)) {
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Producto producto = new Producto(
+                        rs.getInt("idProducto"),
+                        rs.getString("nombre"),
+                        rs.getDouble("precio"),
+                        categoriaDAO.getById(rs.getInt("idCategoria"))
+                );
+
+                resultado.add(producto);
+            }
+        }
+
+        return resultado;
     }
 }
 

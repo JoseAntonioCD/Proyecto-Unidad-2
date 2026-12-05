@@ -16,6 +16,16 @@ public class CategoriaDAO {
     private static final String SQL_SAVE = "INSERT INTO categoria (nombre) VALUES (?)";
     private static final String SQL_UPDATE = "UPDATE categoria SET nombre = ? WHERE idCategoria = ?";
     private static final String SQL_DELETE = "DELETE FROM categoria WHERE idCategoria = ?";
+    private static final String SQL_GET_TOTAL_PRODUCTOS_POR_CATEGORIA = "SELECT COUNT(p.idProducto) AS total " +
+                                                                        "FROM categoria c " +
+                                                                        "LEFT JOIN producto p ON c.idCategoria = p.idCategoria " +
+                                                                        "WHERE c.idCategoria = ?";
+    private static final String SQL_GET_INGRESOS_POR_CATEGORIA = "SELECT SUM(d.cantidad * d.precioUnitario) AS total " +
+                                                                    "FROM categoria c " +
+                                                                    "INNER JOIN producto p ON c.idCategoria = p.idCategoria " +
+                                                                    "INNER JOIN detalle_pedido d ON p.idProducto = d.idProducto " +
+                                                                    "INNER JOIN pedido pe ON d.idPedido = pe.idPedido " +
+                                                                    "WHERE c.idCategoria = ? AND pe.estado = 'SERVIDO'";
 
     public List<Categoria> getAll() throws SQLException {
         List<Categoria> resultado = new ArrayList<>();
@@ -106,5 +116,45 @@ public class CategoriaDAO {
             }
         }
         return true;
+    }
+
+    public int getTotalProductosPorCategoria(int idCategoria) throws SQLException {
+        int resultado = 0;
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_TOTAL_PRODUCTOS_POR_CATEGORIA)) {
+            ps.setInt(1, idCategoria);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                resultado = rs.getInt("total");
+            }
+        }
+
+        return resultado;
+    }
+
+    public double getIngresosPorCategoria(int idCategoria) throws SQLException {
+        double resultado = 0;
+        Connection conn = MySQLConnection.getConnection();
+
+        if (conn == null) {
+            return resultado;
+        }
+
+        try (PreparedStatement ps = conn.prepareStatement(SQL_GET_INGRESOS_POR_CATEGORIA)) {
+            ps.setInt(1, idCategoria);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                resultado = rs.getDouble("total");
+            }
+        }
+
+        return resultado;
     }
 }

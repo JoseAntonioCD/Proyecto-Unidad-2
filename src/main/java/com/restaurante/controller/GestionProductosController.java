@@ -221,6 +221,7 @@ public class GestionProductosController {
             return null;
         }
 
+        // Validar el precio según el formato DECIMAL(8,2) de MySQL.
         if (!precioTexto.matches("\\d{1,6}(\\.\\d{1,2})?")) {
             mostrarMensaje("Introduce un precio válido con hasta dos decimales", false);
             return null;

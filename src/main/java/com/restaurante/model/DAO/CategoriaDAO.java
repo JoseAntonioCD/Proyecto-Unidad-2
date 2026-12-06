@@ -26,7 +26,11 @@ public class CategoriaDAO {
                                                                     "INNER JOIN detalle_pedido d ON p.idProducto = d.idProducto " +
                                                                     "INNER JOIN pedido pe ON d.idPedido = pe.idPedido " +
                                                                     "WHERE c.idCategoria = ? AND pe.estado = 'SERVIDO'";
-
+    /**
+     * Obtiene todas las categorías de la base de datos.
+     * @return Una lista de objetos Categoria.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public List<Categoria> getAll() throws SQLException {
         List<Categoria> resultado = new ArrayList<>();
         Connection conn = MySQLConnection.getConnection();
@@ -48,6 +52,12 @@ public class CategoriaDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene una categoría por su ID.
+     * @param idCategoria El ID de la categoría a obtener.
+     * @return El objeto Categoria correspondiente o null si no se encuentra.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public Categoria getById(int idCategoria ) throws SQLException {
         Categoria resultado = null;
         Connection conn = MySQLConnection.getConnection();
@@ -69,6 +79,12 @@ public class CategoriaDAO {
         return resultado;
     }
 
+    /**
+     * Guarda una nueva categoría en la base de datos.
+     * @param categoria El objeto Categoria a guardar.
+     * @return true si la categoría se guardó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean save(Categoria categoria) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -85,6 +101,12 @@ public class CategoriaDAO {
         return true;
     }
 
+    /**
+     * Actualiza una categoría existente en la base de datos.
+     * @param categoria El objeto Categoria a actualizar.
+     * @return true si la categoría se actualizó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean update(Categoria categoria) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -102,6 +124,12 @@ public class CategoriaDAO {
         return true;
     }
 
+    /**
+     * Elimina una categoría de la base de datos.
+     * @param categoria El objeto Categoria a eliminar.
+     * @return true si la categoría se eliminó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean delete(Categoria categoria) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -118,6 +146,12 @@ public class CategoriaDAO {
         return true;
     }
 
+    /**
+     * Obtiene el total de productos por categoría.
+     * @param idCategoria El ID de la categoría.
+     * @return El total de productos.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public int getTotalProductosPorCategoria(int idCategoria) throws SQLException {
         int resultado = 0;
         Connection conn = MySQLConnection.getConnection();
@@ -138,6 +172,12 @@ public class CategoriaDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene los ingresos totales por categoría.
+     * @param idCategoria El ID de la categoría.
+     * @return Los ingresos totales.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public double getIngresosPorCategoria(int idCategoria) throws SQLException {
         double resultado = 0;
         Connection conn = MySQLConnection.getConnection();

@@ -55,6 +55,10 @@ public class EstadisticasController {
     private CategoriaDAO categoriaDAO = new CategoriaDAO();
 
 
+    /**
+     * Inicializa la vista de estadísticas, configurando las columnas de las tablas y cargando los datos iniciales.
+     * También establece un listener para actualizar las unidades vendidas cuando se selecciona un producto en la tabla.
+     */
     @FXML
     public void initialize() {
 
@@ -112,7 +116,11 @@ public class EstadisticasController {
         actualizarEstadisticas();
     }
 
-
+    /**
+     * Actualiza las estadísticas generales y de categorías, incluyendo el total de productos,
+     * los productos más vendidos, los productos nunca pedidos y la lista de categorías.
+     * También selecciona la primera categoría en el ComboBox.
+     */
     @FXML
     private void actualizarEstadisticas() {
 
@@ -147,6 +155,10 @@ public class EstadisticasController {
     }
 
 
+    /**
+     * Muestra las estadísticas de la categoría seleccionada en el ComboBox, incluyendo el total de productos
+     * y los ingresos generados por esa categoría. Si no hay ninguna categoría seleccionada, se muestran guiones.
+     */
     @FXML
     private void mostrarEstadisticasCategoria() {
 
@@ -179,7 +191,12 @@ public class EstadisticasController {
         }
     }
 
-
+    /**
+     * Muestra las unidades vendidas del producto seleccionado en la tabla de productos más vendidos.
+     * Si no hay ningún producto seleccionado, se muestra un guion.
+     *
+     * @param producto El producto seleccionado en la tabla de productos más vendidos.
+     */
     private void mostrarUnidadesVendidas(Producto producto) {
 
         if (producto == null) {

@@ -46,7 +46,10 @@ public class GestionProductosController {
     private ProductoDAO productoDAO = new ProductoDAO();
     private CategoriaDAO categoriaDAO = new CategoriaDAO();
 
-
+    /**
+     * Inicializa la vista de gestión de productos, configurando las columnas de la tabla y cargando los datos iniciales.
+     * También establece un listener para actualizar los campos de texto cuando se selecciona un producto en la tabla.
+     */
     @FXML
     public void initialize() {
 
@@ -100,12 +103,18 @@ public class GestionProductosController {
         }
     }
 
-
+    /**
+     * Carga todos los productos en la tabla.
+     * @throws SQLException si ocurre un error al acceder a la base de datos.
+     */
     private void cargarProductos() throws SQLException {
         tablaProductos.getItems().setAll(productoDAO.getAll());
     }
 
-
+    /**
+     * Carga todas las categorías en el ComboBox.
+     * @throws SQLException si ocurre un error al acceder a la base de datos.
+     */
     private void cargarCategorias() throws SQLException {
         comboCategoria.getItems().setAll(categoriaDAO.getAll());
     }
@@ -134,7 +143,12 @@ public class GestionProductosController {
         }
     }
 
-
+    /**
+     * Modifica el producto seleccionado en la tabla con los datos proporcionados en el formulario.
+     * Si no hay ningún producto seleccionado, se muestra un mensaje de error.
+     * Si los datos son válidos y el producto se modifica correctamente, se recargan los productos y se limpia el formulario.
+     * Si ocurre algún error, se muestra un mensaje de error.
+     */
     @FXML
     private void modificarProducto() {
 
@@ -167,7 +181,12 @@ public class GestionProductosController {
         }
     }
 
-
+    /**
+     * Elimina el producto seleccionado en la tabla.
+     * Si no hay ningún producto seleccionado, se muestra un mensaje de error.
+     * Si el producto se elimina correctamente, se recargan los productos y se limpia el formulario.
+     * Si ocurre algún error, se muestra un mensaje de error.
+     */
     @FXML
     private void eliminarProducto() {
 
@@ -204,7 +223,12 @@ public class GestionProductosController {
         }
     }
 
-
+    /**
+     * Lee los datos del formulario y crea un objeto Producto.
+     * Si los datos del formulario no son válidos, se devuelve null.
+     *
+     * @return Un objeto Producto con los datos del formulario, o null si los datos no son válidos.
+     */
     private Producto leerFormulario() {
 
         String nombre = txtNombre.getText().trim();
@@ -232,7 +256,9 @@ public class GestionProductosController {
         return new Producto(nombre, precio, categoria);
     }
 
-
+    /**
+     * Limpia los campos de texto y el mensaje de la vista.
+     */
     @FXML
     private void limpiarCampos() {
 
@@ -245,7 +271,11 @@ public class GestionProductosController {
         lblMensaje.setText("");
     }
 
-
+    /**
+     * Muestra un mensaje en la vista, indicando si es un mensaje de éxito o de error.
+     * @param mensaje El mensaje a mostrar.
+     * @param exito true si es un mensaje de éxito, false si es un mensaje de error.
+     */
     private void mostrarMensaje(String mensaje, boolean exito) {
 
         lblMensaje.setText(mensaje);

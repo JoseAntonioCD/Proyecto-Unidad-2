@@ -41,7 +41,11 @@ public class ProductoDAO {
                                                                     "WHERE d.idProducto IS NULL";
 
 
-
+    /**
+     * Obtiene todos los productos de la base de datos.
+     * @return Una lista de objetos Producto.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public List<Producto> getAll() throws SQLException {
         List<Producto> resultado = new ArrayList<>();
         Connection conn = MySQLConnection.getConnection();
@@ -67,6 +71,12 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene un producto por su ID.
+     * @param idProducto El ID del producto a obtener.
+     * @return El objeto Producto correspondiente o null si no se encuentra.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public Producto getById(int idProducto) throws SQLException {
         Producto resultado = null;
         Connection conn = MySQLConnection.getConnection();
@@ -92,6 +102,12 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene todos los productos de una categoría específica.
+     * @param idCategoria El ID de la categoría.
+     * @return Una lista de objetos Producto pertenecientes a la categoría especificada.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public List<Producto> getByCategoria(int idCategoria) throws SQLException {
         List<Producto> resultado = new ArrayList<>();
         Connection conn = MySQLConnection.getConnection();
@@ -121,6 +137,12 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Guarda un nuevo producto en la base de datos.
+     * @param producto El objeto Producto a guardar.
+     * @return true si el producto se guardó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean save(Producto producto) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -140,6 +162,12 @@ public class ProductoDAO {
         return true;
     }
 
+    /**
+     * Actualiza un producto existente en la base de datos.
+     * @param producto El objeto Producto a actualizar.
+     * @return true si el producto se actualizó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean update(Producto producto) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -160,6 +188,12 @@ public class ProductoDAO {
         return true;
     }
 
+    /**
+     * Elimina un producto de la base de datos.
+     * @param idProducto El ID del producto a eliminar.
+     * @return true si el producto se eliminó correctamente, false en caso contrario.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public boolean delete(int idProducto) throws SQLException {
         Connection conn = MySQLConnection.getConnection();
 
@@ -177,6 +211,11 @@ public class ProductoDAO {
         return true;
     }
 
+    /**
+     * Obtiene el total de productos en la base de datos.
+     * @return El total de productos.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public int getTotalProductos() throws SQLException {
         int resultado = 0;
         Connection conn = MySQLConnection.getConnection();
@@ -196,6 +235,11 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene los productos más vendidos.
+     * @return Una lista de objetos Producto ordenados por cantidad vendida.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public List<Producto> getProductosMasVendidos() throws SQLException {
         List<Producto> resultado = new ArrayList<>();
         Connection conn = MySQLConnection.getConnection();
@@ -223,6 +267,12 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene el total de unidades vendidas de un producto específico.
+     * @param idProducto El ID del producto.
+     * @return El total de unidades vendidas.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public int getUnidadesVendidas(int idProducto) throws SQLException {
         int resultado = 0;
         Connection conn = MySQLConnection.getConnection();
@@ -243,6 +293,11 @@ public class ProductoDAO {
         return resultado;
     }
 
+    /**
+     * Obtiene los productos que nunca han sido pedidos.
+     * @return Una lista de objetos Producto que nunca han sido pedidos.
+     * @throws SQLException Si ocurre un error al acceder a la base de datos.
+     */
     public List<Producto> getProductosNuncaPedidos() throws SQLException {
         List<Producto> resultado = new ArrayList<>();
         Connection conn = MySQLConnection.getConnection();

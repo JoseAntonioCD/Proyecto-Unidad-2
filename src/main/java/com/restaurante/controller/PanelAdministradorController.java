@@ -16,31 +16,42 @@ public class PanelAdministradorController {
     @FXML
     private StackPane panelContenido;
 
-
+    /**
+     * Muestra la vista de gestión de productos en el panel de contenido.
+     */
     @FXML
     private void mostrarProductos() {
         cargarVista("gestion-productos.fxml");
     }
 
-
+    /**
+     * Muestra la vista de gestión de categorías en el panel de contenido.
+     */
     @FXML
     private void mostrarCategorias() {
         cargarVista("gestion-categorias.fxml");
     }
 
-
+    /**
+     * Muestra la vista de gestión de pedidos en el panel de contenido.
+     */
     @FXML
     private void mostrarEmpleados() {
         cargarVista("gestion-empleados.fxml");
     }
 
-
+    /**
+     * Muestra la vista de estadísticas en el panel de contenido.
+     */
     @FXML
     private void mostrarEstadisticas() {
         cargarVista("estadisticas.fxml");
     }
 
-
+    /**
+     * Carga una vista FXML en el panel de contenido.
+     * @param nombreVista El nombre del archivo FXML a cargar.
+     */
     private void cargarVista(String nombreVista) {
 
         URL ruta = getClass().getResource(
@@ -64,7 +75,9 @@ public class PanelAdministradorController {
         }
     }
 
-
+    /**
+     * Cierra la sesión del usuario y vuelve a la pantalla de login.
+     */
     @FXML
     private void cerrarSesion() {
 
@@ -89,7 +102,10 @@ public class PanelAdministradorController {
         }
     }
 
-
+    /**
+     * Muestra un mensaje de error en un cuadro de diálogo.
+     * @param mensaje El mensaje de error a mostrar.
+     */
     private void mostrarError(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
         alerta.setContentText(mensaje);

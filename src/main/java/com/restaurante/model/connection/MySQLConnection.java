@@ -23,6 +23,11 @@ public class MySQLConnection {
     }
 
 
+    /**
+     * Lee el archivo de configuración y devuelve un objeto Properties con los valores.
+     * @return Properties con la configuración de la base de datos
+     * @throws IOException
+     */
     private static Properties cargarConfiguracion() throws IOException {
 
         Properties propiedades = new Properties();
@@ -34,7 +39,10 @@ public class MySQLConnection {
         return propiedades;
     }
 
-
+    /**
+     * Devuelve una conexión a la base de datos MySQL.
+     * @return Connection a la base de datos
+     */
     public static Connection getConnection() {
 
         MySQLConnection mysql = getInstance();
@@ -65,6 +73,9 @@ public class MySQLConnection {
     }
 
 
+    /**
+     * Cierra la conexión a la base de datos.
+     */
     public static void close() {
 
         MySQLConnection mysql = getInstance();

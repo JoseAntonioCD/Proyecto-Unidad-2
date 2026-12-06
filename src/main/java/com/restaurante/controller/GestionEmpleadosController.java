@@ -38,7 +38,10 @@ public class GestionEmpleadosController {
 
     private UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-
+    /**
+     * Inicializa la vista de gestión de empleados, configurando las columnas de la tabla y cargando los datos iniciales.
+     * También establece un listener para actualizar los campos de texto cuando se selecciona un empleado en la tabla.
+     */
     @FXML
     public void initialize() {
 
@@ -67,12 +70,19 @@ public class GestionEmpleadosController {
         }
     }
 
-
+    /**
+     * Carga todos los empleados en la tabla.
+     * @throws SQLException si ocurre un error al acceder a la base de datos.
+     */
     private void cargarEmpleados() throws SQLException {
         tablaEmpleados.getItems().setAll(usuarioDAO.getCamareros());
     }
 
-
+    /**
+     * Crea un nuevo empleado con los datos proporcionados en el formulario.
+     * Si los datos son válidos y el empleado se crea correctamente, se recargan los empleados y se limpia el formulario.
+     * Si ocurre algún error, se muestra un mensaje de error.
+     */
     @FXML
     private void crearEmpleado() {
 
@@ -99,7 +109,12 @@ public class GestionEmpleadosController {
         }
     }
 
-
+    /**
+     * Modifica el empleado seleccionado en la tabla con los datos proporcionados en el formulario.
+     * Si no hay ningún empleado seleccionado, se muestra un mensaje de error.
+     * Si los datos son válidos y el empleado se modifica correctamente, se recargan los empleados y se limpia el formulario.
+     * Si ocurre algún error, se muestra un mensaje de error.
+     */
     @FXML
     private void modificarEmpleado() {
 
@@ -133,7 +148,12 @@ public class GestionEmpleadosController {
         }
     }
 
-
+    /**
+     * Elimina el empleado seleccionado en la tabla.
+     * Si no hay ningún empleado seleccionado, se muestra un mensaje de error.
+     * Si el empleado se elimina correctamente, se recargan los empleados y se limpia el formulario.
+     * Si ocurre algún error, se muestra un mensaje de error.
+     */
     @FXML
     private void eliminarEmpleado() {
 
@@ -170,7 +190,15 @@ public class GestionEmpleadosController {
         }
     }
 
-
+    /**
+     * Lee los datos del formulario y crea un objeto Usuario.
+     * Si el parámetro seleccionado es null, se crea un nuevo usuario.
+     * Si el parámetro seleccionado no es null, se actualiza el usuario existente.
+     * Si los datos del formulario no son válidos, se devuelve null.
+     *
+     * @param seleccionado El usuario seleccionado en la tabla, o null si se va a crear un nuevo usuario.
+     * @return Un objeto Usuario con los datos del formulario, o null si los datos no son válidos.
+     */
     private Usuario leerFormulario(Usuario seleccionado) {
 
         String nombreUsuario = txtNombreUsuario.getText().trim();
@@ -218,6 +246,9 @@ public class GestionEmpleadosController {
     }
 
 
+    /**
+     * Limpia los campos de texto y el mensaje de la vista.
+     */
     @FXML
     private void limpiarCampos() {
         txtNombreUsuario.clear();
@@ -226,7 +257,11 @@ public class GestionEmpleadosController {
         lblMensaje.setText("");
     }
 
-
+    /**
+     * Muestra un mensaje en la vista, indicando si es un mensaje de éxito o de error.
+     * @param mensaje El mensaje a mostrar.
+     * @param exito true si es un mensaje de éxito, false si es un mensaje de error.
+     */
     private void mostrarMensaje(String mensaje, boolean exito) {
 
         lblMensaje.setText(mensaje);

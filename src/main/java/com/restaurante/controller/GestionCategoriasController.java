@@ -29,7 +29,10 @@ public class GestionCategoriasController {
 
     private CategoriaDAO categoriaDAO = new CategoriaDAO();
 
-
+    /**
+     * Inicializa la vista de gestión de categorías, configurando las columnas de la tabla y cargando los datos iniciales.
+     * También establece un listener para actualizar los campos de texto cuando se selecciona una categoría en la tabla.
+     */
     @FXML
     public void initialize() {
 
@@ -53,11 +56,19 @@ public class GestionCategoriasController {
     }
 
 
+    /**
+     * Carga todas las categorías en la tabla.
+     * @throws SQLException si ocurre un error al acceder a la base de datos.
+     */
     private void cargarCategorias() throws SQLException {
         tablaCategorias.getItems().setAll(categoriaDAO.getAll());
     }
 
-
+    /**
+     * Crea una nueva categoría con el nombre proporcionado en el campo de texto.
+     * Si el nombre está vacío o ya existe una categoría con ese nombre, se muestra un mensaje de error.
+     * Si la categoría se crea correctamente, se recargan las categorías y se limpia el campo de texto.
+     */
     @FXML
     private void crearCategoria() {
 
@@ -87,7 +98,12 @@ public class GestionCategoriasController {
         }
     }
 
-
+    /**
+     * Modifica la categoría seleccionada en la tabla con el nuevo nombre proporcionado en el campo de texto.
+     * Si no hay ninguna categoría seleccionada, el nombre está vacío o ya existe una categoría con ese nombre,
+     * se muestra un mensaje de error. Si la categoría se modifica correctamente, se recargan las categorías y
+     * se limpia el campo de texto.
+     */
     @FXML
     private void modificarCategoria() {
 
@@ -128,6 +144,11 @@ public class GestionCategoriasController {
     }
 
 
+    /**
+     * Elimina la categoría seleccionada en la tabla.
+     * Si no hay ninguna categoría seleccionada, se muestra un mensaje de error.
+     * Si la categoría se elimina correctamente, se recargan las categorías y se limpia el campo de texto.
+     */
     @FXML
     private void eliminarCategoria() {
 
@@ -164,7 +185,9 @@ public class GestionCategoriasController {
         }
     }
 
-
+    /**
+     * Limpia los campos de texto y el mensaje de la vista.
+     */
     @FXML
     private void limpiarCampos() {
         txtNombre.clear();
@@ -172,7 +195,11 @@ public class GestionCategoriasController {
         lblMensaje.setText("");
     }
 
-
+    /**
+     * Muestra un mensaje en la vista, indicando si es un mensaje de éxito o de error.
+     * @param mensaje El mensaje a mostrar.
+     * @param exito true si es un mensaje de éxito, false si es un mensaje de error.
+     */
     private void mostrarMensaje(String mensaje, boolean exito) {
 
         lblMensaje.setText(mensaje);

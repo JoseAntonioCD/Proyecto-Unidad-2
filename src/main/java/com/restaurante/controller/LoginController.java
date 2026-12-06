@@ -36,13 +36,17 @@ public class LoginController {
 
     private UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-
+    /**
+     * Inicializa la vista de login, ocultando el formulario de login y mostrando el panel de bienvenida.
+     */
     @FXML
     private void continuarCliente() {
         abrirVista("carta-cliente.fxml");
     }
 
-
+    /**
+     * Muestra el formulario de login y oculta el panel de bienvenida.
+     */
     @FXML
     private void mostrarLogin() {
         panelBienvenida.setVisible(false);
@@ -52,7 +56,10 @@ public class LoginController {
         formularioLogin.setManaged(true);
     }
 
-
+    /**
+     * Vuelve al panel de bienvenida desde el formulario de login, ocultando el formulario y mostrando el panel.
+     * También limpia los campos de texto y el mensaje de error.
+     */
     @FXML
     private void volverInicio() {
         formularioLogin.setVisible(false);
@@ -66,7 +73,13 @@ public class LoginController {
         lblMensaje.setText("");
     }
 
-
+    /**
+     * Intenta iniciar sesión con el nombre de usuario y la contraseña proporcionados.
+     * Si los campos están vacíos, se muestra un mensaje de error.
+     * Si la contraseña es demasiado larga, se muestra un mensaje de error.
+     * Si el usuario no existe o la contraseña es incorrecta, se muestra un mensaje de error.
+     * Si el usuario tiene permisos, se abre la vista correspondiente según su rol.
+     */
     @FXML
     private void iniciarSesion() {
 
@@ -111,7 +124,10 @@ public class LoginController {
         }
     }
 
-
+    /**
+     * Abre una nueva vista según el nombre proporcionado.
+     * @param nombreVista El nombre del archivo FXML de la vista a abrir.
+     */
     private void abrirVista(String nombreVista) {
 
         try {

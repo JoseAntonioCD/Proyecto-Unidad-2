@@ -110,6 +110,7 @@
                     </HBox>
 
                     <TableView fx:id="tablaProductos"
+                               stylesheets="@../css/estilos.css"
                                VBox.vgrow="ALWAYS">
 
                         <columns>
@@ -152,6 +153,7 @@
                                   -fx-text-fill: #5D7650;"/>
 
                     <TableView fx:id="tablaCarrito"
+                               stylesheets="@../css/estilos.css"
                                prefHeight="140">
 
                         <columns>

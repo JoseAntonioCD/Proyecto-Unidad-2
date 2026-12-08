@@ -97,6 +97,7 @@
                                       -fx-text-fill: #5D7650;"/>
 
                                                 <TableView fx:id="tablaComandas"
+                                                           stylesheets="@../css/estilos.css"
                                                            VBox.vgrow="ALWAYS">
 
                                                         <columns>
@@ -148,6 +149,7 @@
                                       -fx-font-weight: bold;"/>
 
                                                 <TableView fx:id="tablaLineas"
+                                                           stylesheets="@../css/estilos.css"
                                                            VBox.vgrow="ALWAYS">
 
                                                         <columns>

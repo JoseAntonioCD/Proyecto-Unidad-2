@@ -1,4 +1,5 @@
 module org.example.proyecto {
+
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
@@ -6,6 +7,7 @@ module org.example.proyecto {
     requires jbcrypt;
 
     exports com.restaurante;
+
     opens com.restaurante.controller to javafx.fxml;
     opens com.restaurante.model.entity to javafx.base;
 }

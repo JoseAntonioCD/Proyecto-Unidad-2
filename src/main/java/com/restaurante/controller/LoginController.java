@@ -41,9 +41,8 @@ public class LoginController {
      */
     @FXML
     private void continuarCliente() {
-        abrirVista("carta-cliente.fxml");
+        mostrarLogin();
     }
-
     /**
      * Muestra el formulario de login y oculta el panel de bienvenida.
      */
@@ -105,11 +104,11 @@ public class LoginController {
                 return;
             }
 
-            if (usuario.getRol().equals("ADMINISTRADOR")) {
-                abrirVista("panel-administrador.fxml");
+            if (usuario.getRol().equals("CLIENTE")
+                    || usuario.getRol().equals("CAMARERO")
+                    || usuario.getRol().equals("ADMINISTRADOR")) {
 
-            } else if (usuario.getRol().equals("CAMARERO")) {
-                abrirVista("comandas.fxml");
+                com.restaurante.Main.mostrarPantallaUsuario(usuario);
 
             } else {
                 lblMensaje.setText("Usuario sin permisos");

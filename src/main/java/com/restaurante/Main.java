@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+import com.restaurante.model.connection.MySQLConnection;
 
 import java.io.IOException;
 
@@ -36,28 +37,6 @@ public class Main extends Application {
      */
     public static void mostrarLogin() {
         cargarVista("login.fxml");
-    }
-
-    /**
-     * Abre directamente la carta para los clientes.
-     */
-    public static void mostrarCartaCliente() {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    Main.class.getResource(
-                            RUTA_VISTAS + "carta-cliente.fxml"
-                    )
-            );
-
-            Parent root = loader.load();
-
-            cambiarEscena(root);
-
-        } catch (IOException | RuntimeException e) {
-            mostrarError("No se pudo abrir la carta del restaurante.");
-            e.printStackTrace();
-        }
     }
 
     /**
@@ -154,5 +133,14 @@ public class Main extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    /**
+     * Cierra la conexión a la base de datos
+     * al finalizar la aplicación.
+     */
+    @Override
+    public void stop() {
+        MySQLConnection.close();
     }
 }

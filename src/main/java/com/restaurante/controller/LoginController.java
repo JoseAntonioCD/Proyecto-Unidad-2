@@ -5,16 +5,11 @@ import com.restaurante.model.DAO.UsuarioDAO;
 import com.restaurante.model.entity.Usuario;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 import org.mindrot.jbcrypt.BCrypt;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 
@@ -137,33 +132,6 @@ public class LoginController {
 
         } catch (IllegalArgumentException e) {
             lblMensaje.setText("Error al comprobar la contraseña");
-        }
-    }
-
-    /**
-     * Abre una nueva vista según el nombre proporcionado.
-     * @param nombreVista El nombre del archivo FXML de la vista a abrir.
-     */
-    private void abrirVista(String nombreVista) {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/restaurante/view/" + nombreVista)
-            );
-
-            Parent root = loader.load();
-
-            Stage stage = (Stage) panelBienvenida.getScene().getWindow();
-
-            stage.setScene(new Scene(root));
-            stage.show();
-
-        } catch (IOException e) {
-            Alert alerta = new Alert(Alert.AlertType.ERROR);
-            alerta.setContentText("Error al abrir la pantalla");
-            alerta.showAndWait();
-
-            e.printStackTrace();
         }
     }
 }

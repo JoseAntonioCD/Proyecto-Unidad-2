@@ -1,5 +1,6 @@
 package com.restaurante.controller;
 
+import com.restaurante.Main;
 import com.restaurante.model.DAO.UsuarioDAO;
 import com.restaurante.model.entity.Usuario;
 
@@ -41,7 +42,7 @@ public class LoginController {
      */
     @FXML
     private void continuarCliente() {
-        mostrarLogin();
+        Main.mostrarCartaCliente();
     }
     /**
      * Muestra el formulario de login y oculta el panel de bienvenida.
@@ -104,11 +105,10 @@ public class LoginController {
                 return;
             }
 
-            if (usuario.getRol().equals("CLIENTE")
-                    || usuario.getRol().equals("CAMARERO")
-                    || usuario.getRol().equals("ADMINISTRADOR")) {
+            if (usuario.getRol().equals("ADMINISTRADOR")
+                    || usuario.getRol().equals("CAMARERO")) {
 
-                com.restaurante.Main.mostrarPantallaUsuario(usuario);
+                Main.mostrarPantallaUsuario(usuario);
 
             } else {
                 lblMensaje.setText("Usuario sin permisos");

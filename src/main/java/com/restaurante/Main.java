@@ -32,47 +32,38 @@ public class Main extends Application {
     }
 
     /**
-     * Muestra la pantalla de inicio de sesión.
+     * Muestra la pantalla de bienvenida.
      */
     public static void mostrarLogin() {
         cargarVista("login.fxml");
     }
 
     /**
-     * Abre la pantalla correspondiente según el rol del usuario.
+     * Abre directamente la carta para los clientes.
      */
-    public static void mostrarPantallaUsuario(Usuario usuario) {
+    public static void mostrarCartaCliente() {
 
-        if (usuario == null || usuario.getRol() == null) {
-            mostrarError("No se ha podido identificar al usuario.");
-            return;
-        }
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    Main.class.getResource(
+                            RUTA_VISTAS + "carta-cliente.fxml"
+                    )
+            );
 
-        switch (usuario.getRol()) {
+            Parent root = loader.load();
 
-            case "CLIENTE":
-                mostrarCartaCliente(usuario);
-                break;
+            cambiarEscena(root);
 
-            case "CAMARERO":
-                cargarVista("comandas.fxml");
-                break;
-
-            case "ADMINISTRADOR":
-                cargarVista("panel-administrador.fxml");
-                break;
-
-            default:
-                mostrarError("El usuario no tiene un rol válido.");
-                mostrarLogin();
-                break;
+        } catch (IOException | RuntimeException e) {
+            mostrarError("No se pudo abrir la carta del restaurante.");
+            e.printStackTrace();
         }
     }
 
     /**
-     * Abre la carta y pasa el usuario al controlador.
+     * Abre la carta pasando un usuario cuando existe.
      */
-    private static void mostrarCartaCliente(Usuario usuario) {
+    public static void mostrarCartaCliente(Usuario usuario) {
 
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -84,14 +75,39 @@ public class Main extends Application {
             Parent root = loader.load();
 
             CartaClienteController controller = loader.getController();
-
             controller.setCliente(usuario);
 
             cambiarEscena(root);
 
         } catch (IOException | RuntimeException e) {
-            mostrarError("No se pudo abrir la carta del cliente.");
+            mostrarError("No se pudo abrir la carta del restaurante.");
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Abre la pantalla correspondiente al personal.
+     */
+    public static void mostrarPantallaUsuario(Usuario usuario) {
+
+        if (usuario == null || usuario.getRol() == null) {
+            mostrarError("No se ha podido identificar al usuario.");
+            return;
+        }
+
+        switch (usuario.getRol()) {
+
+            case "CAMARERO":
+                cargarVista("comandas.fxml");
+                break;
+
+            case "ADMINISTRADOR":
+                cargarVista("panel-administrador.fxml");
+                break;
+
+            default:
+                mostrarError("Rol de usuario no válido.");
+                break;
         }
     }
 
@@ -116,15 +132,9 @@ public class Main extends Application {
     }
 
     /**
-     * Cambia el contenido de la ventana principal.
+     * Cambia la escena de la ventana principal.
      */
     private static void cambiarEscena(Parent root) {
-
-        if (escenarioPrincipal == null) {
-            throw new IllegalStateException(
-                    "La ventana principal todavía no está inicializada."
-            );
-        }
 
         Scene escena = new Scene(root);
 
@@ -133,9 +143,6 @@ public class Main extends Application {
         escenarioPrincipal.show();
     }
 
-    /**
-     * Muestra un mensaje de error.
-     */
     private static void mostrarError(String mensaje) {
 
         Alert alerta = new Alert(Alert.AlertType.ERROR);

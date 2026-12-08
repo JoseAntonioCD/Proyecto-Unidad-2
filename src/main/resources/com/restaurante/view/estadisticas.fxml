@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurante.controller.EstadisticasController"
+      stylesheets="@../css/estilos.css"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="600">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+
+        <Label text="Estadísticas" styleClass="titulo"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Actualizar"
+                onAction="#actualizarEstadisticas"/>
+
+    </HBox>
+
+    <!-- RESUMEN -->
+
+    <HBox spacing="15">
+
+        <VBox styleClass="tarjeta"
+              alignment="CENTER"
+              spacing="8"
+              prefWidth="200">
+
+            <Label text="Total de productos"
+                   styleClass="subtitulo"/>
+
+            <Label fx:id="lblTotalProductos"
+                   text="0"
+                   styleClass="titulo"/>
+
+        </VBox>
+
+        <!-- ESTADÍSTICAS POR CATEGORÍA -->
+
+        <VBox styleClass="tarjeta"
+              spacing="10"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="Estadísticas por categoría"
+                   styleClass="subtitulo"/>
+
+            <ComboBox fx:id="comboCategoria"
+                      prefWidth="260"
+                      promptText="Selecciona una categoría"
+                      onAction="#mostrarEstadisticasCategoria"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <Label text="Número de productos:"/>
+
+                <Label fx:id="lblTotalCategoria"
+                       text="-"
+                       styleClass="subtitulo"/>
+
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <Label text="Importe de pedidos servidos:"/>
+
+                <Label fx:id="lblIngresosCategoria"
+                       text="-"
+                       styleClass="subtitulo"/>
+
+            </HBox>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- TABLAS DE ESTADÍSTICAS -->
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <tabs>
+
+            <Tab text="Productos más vendidos">
+
+                <VBox spacing="15">
+
+                    <padding>
+                        <Insets top="15" right="0" bottom="10" left="0"/>
+                    </padding>
+
+                    <TableView fx:id="tablaMasVendidos" VBox.vgrow="ALWAYS">
+
+                        <columns>
+
+                            <TableColumn fx:id="colNombreMasVendidos"
+                                         text="Producto"
+                                         prefWidth="350"/>
+
+                            <TableColumn fx:id="colCategoriaMasVendidos"
+                                         text="Categoría"
+                                         prefWidth="250"/>
+
+                        </columns>
+
+                    </TableView>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+
+                        <Label text="Unidades vendidas del producto seleccionado:"/>
+
+                        <Label fx:id="lblUnidadesVendidas"
+                               text="-"
+                               styleClass="subtitulo"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </Tab>
+
+            <Tab text="Productos nunca pedidos">
+
+                <VBox spacing="15">
+
+                    <padding>
+                        <Insets top="15" right="0" bottom="10" left="0"/>
+                    </padding>
+
+                    <TableView fx:id="tablaNuncaPedidos" VBox.vgrow="ALWAYS">
+
+                        <columns>
+
+                            <TableColumn fx:id="colNombreNuncaPedidos"
+                                         text="Producto"
+                                         prefWidth="350"/>
+
+                            <TableColumn fx:id="colCategoriaNuncaPedidos"
+                                         text="Categoría"
+                                         prefWidth="250"/>
+
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+            </Tab>
+
+        </tabs>
+
+    </TabPane>
+
+    <Label fx:id="lblMensaje"
+           styleClass="error"
+           wrapText="true"/>
+
+</VBox>

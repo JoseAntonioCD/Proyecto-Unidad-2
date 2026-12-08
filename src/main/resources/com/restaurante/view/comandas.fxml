@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.restaurante.controller.ComandasController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #F8F5F0;">
+
+        <top>
+                <HBox alignment="CENTER_LEFT"
+                      prefHeight="75"
+                      spacing="15"
+                      style="-fx-background-color: #A83F32;
+                     -fx-padding: 10 16;">
+
+                        <Label text="Gestión de comandas"
+                               style="-fx-font-size: 25px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Cerrar sesión"
+                                onAction="#cerrarSesion"
+                                style="-fx-background-color: #5D7650;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 8;"/>
+                </HBox>
+        </top>
+
+        <center>
+                <HBox spacing="18" style="-fx-padding: 15;">
+
+                        <!-- PANEL LATERAL -->
+                        <VBox prefWidth="210"
+                              spacing="15"
+                              style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-border-color: #DEDAD2;
+                         -fx-border-radius: 12;
+                         -fx-padding: 18;">
+
+                                <Label text="Camarero"
+                                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #5D7650;"/>
+
+                                <Button text="Comandas pendientes"
+                                        maxWidth="Infinity"
+                                        style="-fx-background-color: #A83F32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                                <Button text="Actualizar comandas"
+                                        maxWidth="Infinity"
+                                        onAction="#cargarComandasPendientes"
+                                        style="-fx-background-color: #5D7650;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                                <Region VBox.vgrow="ALWAYS"/>
+
+                                <Label text="Restaurante Italiano"
+                                       style="-fx-text-fill: #5D7650;
+                              -fx-font-weight: bold;"/>
+                        </VBox>
+
+                        <!-- CONTENIDO PRINCIPAL -->
+                        <VBox spacing="14" HBox.hgrow="ALWAYS">
+
+                                <Label text="Comandas pendientes"
+                                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #A83F32;"/>
+
+                                <HBox spacing="15" VBox.vgrow="ALWAYS">
+
+                                        <!-- PEDIDOS -->
+                                        <VBox spacing="12"
+                                              HBox.hgrow="ALWAYS"
+                                              style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-border-color: #DEDAD2;
+                                 -fx-border-radius: 12;
+                                 -fx-padding: 16;">
+
+                                                <Label text="Pedidos recibidos"
+                                                       style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #5D7650;"/>
+
+                                                <TableView fx:id="tablaComandas"
+                                                           stylesheets="@../css/estilos.css"
+                                                           VBox.vgrow="ALWAYS">
+
+                                                        <columns>
+                                                                <TableColumn fx:id="colIdPedido"
+                                                                             text="N.º pedido"
+                                                                             prefWidth="90"/>
+
+                                                                <TableColumn fx:id="colCliente"
+                                                                             text="Cliente"
+                                                                             prefWidth="140"/>
+
+                                                                <TableColumn fx:id="colFecha"
+                                                                             text="Fecha y hora"
+                                                                             prefWidth="145"/>
+
+                                                                <TableColumn fx:id="colEstado"
+                                                                             text="Estado"
+                                                                             prefWidth="100"/>
+                                                        </columns>
+                                                </TableView>
+
+                                                <Button text="Ver líneas del pedido"
+                                                        onAction="#cargarLineasSeleccionadas"
+                                                        maxWidth="Infinity"
+                                                        style="-fx-background-color: #5D7650;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8;
+                                       -fx-padding: 10;"/>
+                                        </VBox>
+
+                                        <!-- LÍNEAS DEL PEDIDO -->
+                                        <VBox spacing="12"
+                                              HBox.hgrow="ALWAYS"
+                                              style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-border-color: #DEDAD2;
+                                 -fx-border-radius: 12;
+                                 -fx-padding: 16;">
+
+                                                <Label text="Detalle de la comanda"
+                                                       style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #5D7650;"/>
+
+                                                <Label fx:id="lblPedidoSeleccionado"
+                                                       text="Selecciona un pedido"
+                                                       style="-fx-text-fill: #777777;
+                                      -fx-font-weight: bold;"/>
+
+                                                <TableView fx:id="tablaLineas"
+                                                           stylesheets="@../css/estilos.css"
+                                                           VBox.vgrow="ALWAYS">
+
+                                                        <columns>
+                                                                <TableColumn fx:id="colProducto"
+                                                                             text="Producto"
+                                                                             prefWidth="145"/>
+
+                                                                <TableColumn fx:id="colCantidad"
+                                                                             text="Cantidad"
+                                                                             prefWidth="75"/>
+
+                                                                <TableColumn fx:id="colPrecioUnitario"
+                                                                             text="Precio"
+                                                                             prefWidth="85"/>
+
+                                                                <TableColumn fx:id="colSubtotal"
+                                                                             text="Subtotal"
+                                                                             prefWidth="90"/>
+                                                        </columns>
+                                                </TableView>
+
+                                                <Button text="Marcar como servido"
+                                                        onAction="#marcarComandaComoServida"
+                                                        maxWidth="Infinity"
+                                                        style="-fx-background-color: #5D7650;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8;
+                                       -fx-padding: 12;"/>
+                                        </VBox>
+                                </HBox>
+                        </VBox>
+                </HBox>
+        </center>
+</BorderPane>
+

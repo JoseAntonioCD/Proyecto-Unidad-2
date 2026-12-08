@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.restaurante.controller.CartaClienteController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #F8F5F0;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              prefHeight="75"
+              spacing="15"
+              style="-fx-background-color: #A83F32;
+                     -fx-padding: 10 16;">
+
+            <Label text="Carta del restaurante"
+                   style="-fx-font-size: 25px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Cerrar sesión"
+                    onAction="#cerrarSesion"
+                    style="-fx-background-color: #5D7650;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 8;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="18" style="-fx-padding: 15;">
+
+            <!-- PANEL LATERAL -->
+            <VBox prefWidth="210"
+                  spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 12;
+                         -fx-border-color: #DEDAD2;
+                         -fx-border-radius: 12;
+                         -fx-padding: 18;">
+
+                <Label text="Menú del cliente"
+                       style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #5D7650;"/>
+
+                <Button text="Carta"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #A83F32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Button text="Mi carrito"
+                        maxWidth="Infinity"
+                        onAction="#mostrarCarrito"
+                        style="-fx-background-color: #A83F32;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 8;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label text="Restaurante Italiano"
+                       style="-fx-text-fill: #5D7650;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+            <!-- PRODUCTOS -->
+            <VBox spacing="14" HBox.hgrow="ALWAYS">
+
+                <Label text="Nuestra carta"
+                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #A83F32;"/>
+
+                <VBox spacing="12"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 12;
+                             -fx-border-color: #DEDAD2;
+                             -fx-border-radius: 12;
+                             -fx-padding: 16;">
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+
+                        <Label text="Productos disponibles"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #5D7650;"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="cbCategorias"
+                                  prefWidth="190"
+                                  promptText="Todas las categorías"
+                                  onAction="#filtrarPorCategoria"/>
+
+                        <Button text="Actualizar"
+                                onAction="#cargarCarta"
+                                style="-fx-background-color: #5D7650;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaProductos"
+                               stylesheets="@../css/estilos.css"
+                               VBox.vgrow="ALWAYS">
+
+                        <columns>
+                            <TableColumn fx:id="colNombreProducto"
+                                         text="Producto"
+                                         prefWidth="250"/>
+
+                            <TableColumn fx:id="colCategoriaProducto"
+                                         text="Categoría"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="colPrecioProducto"
+                                         text="Precio (€)"
+                                         prefWidth="120"/>
+                        </columns>
+                    </TableView>
+
+                    <Button text="Añadir al carrito"
+                            onAction="#agregarProductoSeleccionado"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: #A83F32;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 8;
+                                   -fx-padding: 10;"/>
+                </VBox>
+
+                <!-- CARRITO -->
+                <VBox spacing="12"
+                      prefHeight="260"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 12;
+                             -fx-border-color: #DEDAD2;
+                             -fx-border-radius: 12;
+                             -fx-padding: 16;">
+
+                    <Label text="Mi carrito"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #5D7650;"/>
+
+                    <TableView fx:id="tablaCarrito"
+                               stylesheets="@../css/estilos.css"
+                               prefHeight="140">
+
+                        <columns>
+                            <TableColumn fx:id="colNombreCarrito"
+                                         text="Producto"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="colCantidadCarrito"
+                                         text="Cantidad"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="colPrecioCarrito"
+                                         text="Precio"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="colSubtotalCarrito"
+                                         text="Subtotal"
+                                         prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+
+                        <Button text="Eliminar"
+                                onAction="#eliminarProductoSeleccionado"
+                                style="-fx-background-color: #A83F32;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;"/>
+
+                        <Button text="Vaciar"
+                                onAction="#vaciarCarrito"
+                                style="-fx-background-color: #A83F32;
+                                       -fx-text-fill: white;
+                                       -fx-background-radius: 8;"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label text="TOTAL:"
+                               style="-fx-font-weight: bold;
+                                      -fx-text-fill: #5D7650;"/>
+
+                        <Label fx:id="lblTotal"
+                               text="0,00 €"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #A83F32;"/>
+
+                        <Button text="Confirmar pedido"
+                                onAction="#confirmarPedido"
+                                style="-fx-background-color: #5D7650;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8;
+                                       -fx-padding: 10;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

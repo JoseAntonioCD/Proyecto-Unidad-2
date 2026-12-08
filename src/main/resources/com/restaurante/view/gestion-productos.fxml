@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.restaurante.controller.GestionProductosController"
+      stylesheets="@../css/estilos.css"
+      spacing="20"
+      prefWidth="900"
+      prefHeight="500">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Gestión de productos" styleClass="titulo"/>
+
+    <!-- TABLA DE PRODUCTOS -->
+
+    <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="300"/>
+            <TableColumn fx:id="colPrecio" text="Precio (€)" prefWidth="130"/>
+            <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <!-- FORMULARIO -->
+
+    <VBox styleClass="tarjeta" spacing="15">
+
+        <HBox spacing="15">
+
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+
+                <Label text="Nombre del producto"
+                       styleClass="subtitulo"/>
+
+                <TextField fx:id="txtNombre"
+                           promptText="Nombre del producto"/>
+
+            </VBox>
+
+            <VBox spacing="8">
+
+                <Label text="Precio" styleClass="subtitulo"/>
+
+                <TextField fx:id="txtPrecio"
+                           promptText="0,00"
+                           prefWidth="120"/>
+
+            </VBox>
+
+            <VBox spacing="8">
+
+                <Label text="Categoría" styleClass="subtitulo"/>
+
+                <ComboBox fx:id="comboCategoria"
+                          promptText="Selecciona una categoría"
+                          prefWidth="220"/>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- BOTONES -->
+
+        <HBox spacing="10">
+
+            <Button text="Crear"
+                    onAction="#crearProducto"/>
+
+            <Button text="Modificar"
+                    styleClass="secundario"
+                    onAction="#modificarProducto"/>
+
+            <Button text="Eliminar"
+                    styleClass="peligro"
+                    onAction="#eliminarProducto"/>
+
+            <Button text="Limpiar"
+                    onAction="#limpiarCampos"/>
+
+        </HBox>
+
+        <Label fx:id="lblMensaje" wrapText="true"/>
+
+    </VBox>
+
+</VBox>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.restaurante.controller.PanelAdministradorController"
+            stylesheets="@../css/estilos.css"
+            prefWidth="1200"
+            prefHeight="750">
+
+    <!-- CABECERA -->
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              styleClass="cabecera">
+
+            <Label text="Panel de administración"
+                   styleClass="titulo"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Cerrar sesión"
+                    styleClass="secundario"
+                    onAction="#cerrarSesion"/>
+
+        </HBox>
+    </top>
+
+    <!-- MENÚ LATERAL -->
+
+    <left>
+        <VBox spacing="15"
+              prefWidth="250"
+              styleClass="tarjeta">
+
+            <BorderPane.margin>
+                <Insets top="15" right="0" bottom="15" left="15"/>
+            </BorderPane.margin>
+
+            <Label text="Administración"
+                   styleClass="subtitulo"/>
+
+            <Button text="Productos"
+                    prefWidth="210"
+                    onAction="#mostrarProductos"/>
+
+            <Button text="Categorías"
+                    prefWidth="210"
+                    onAction="#mostrarCategorias"/>
+
+            <Button text="Empleados"
+                    prefWidth="210"
+                    onAction="#mostrarEmpleados"/>
+
+            <Button text="Estadísticas"
+                    prefWidth="210"
+                    onAction="#mostrarEstadisticas"/>
+
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <center>
+        <StackPane fx:id="panelContenido">
+
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="15">
+
+                <Label text="Bienvenido, administrador"
+                       styleClass="titulo"/>
+
+                <Label text="Selecciona una opción del menú"
+                       styleClass="subtitulo"/>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

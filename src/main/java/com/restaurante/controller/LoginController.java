@@ -42,7 +42,24 @@ public class LoginController {
      */
     @FXML
     private void continuarCliente() {
-        Main.mostrarCartaCliente();
+        try {
+            Usuario cliente = usuarioDAO.getByNombreUsuario("invitado");
+
+            if (cliente != null && cliente.getRol().equals("CLIENTE")) {
+                Main.mostrarCartaCliente(cliente);
+            } else {
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setContentText("No se ha encontrado el usuario invitado");
+                alerta.showAndWait();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setContentText("Error de conexión con la base de datos");
+            alerta.showAndWait();
+        }
     }
     /**
      * Muestra el formulario de login y oculta el panel de bienvenida.
